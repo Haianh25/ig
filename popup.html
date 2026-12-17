@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IG Snap - Lưu Story Nét Nhất</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="IG Snap" class="brand-logo" />
+        <div>
+          <h1 class="brand-title">IG Snap</h1>
+          <p class="brand-sub">Lưu Story &amp; Post độ phân giải gốc</p>
+        </div>
+      </div>
+      <button id="refreshBtn" class="icon-btn" title="Làm mới dữ liệu" aria-label="Làm mới">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+          <polyline points="21 3 21 9 15 9" />
+        </svg>
+      </button>
+    </header>
+
+    <main id="mainContent" class="main">
+      <div id="loadingState" class="empty-state">
+        <div class="spinner"></div>
+        <p>Đang kiểm tra Story / Bài viết trên tab hiện tại...</p>
+      </div>
+
+      <div id="emptyState" class="empty-state hidden">
+        <div class="empty-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" />
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+          </svg>
+        </div>
+        <h2>Hãy mở Story hoặc Bài viết trên Instagram</h2>
+        <p>Mở bất kỳ Story, Reel hay Bài viết nào trên Instagram rồi bấm lại popup này hoặc dùng nút <strong>Lưu</strong> ngay trên trang.</p>
+        <button id="openIgBtn" class="btn btn-secondary">Mở Instagram</button>
+      </div>
+
+      <div id="storyView" class="hidden">
+        <section id="currentCard" class="current-card hidden">
+          <div class="current-thumb-wrap">
+            <img id="currentThumb" class="current-thumb" alt="Story hiện tại" />
+            <span id="currentTypeBadge" class="type-badge">HD</span>
+          </div>
+          <div class="current-info">
+            <div class="user-row">
+              <span id="currentUsername" class="username">@user</span>
+              <span id="currentRes" class="res-chip">HD</span>
+            </div>
+            <p id="currentTime" class="meta-time">Đang xem</p>
+            <button id="downloadCurrentBtn" class="btn btn-primary">
+              Tải Story này (Nét nhất)
+            </button>
+          </div>
+        </section>
+
+        <section id="reelSection" class="reel-section hidden">
+          <div class="reel-header">
+            <h2 id="reelTitle" class="reel-title">Tất cả Story (0)</h2>
+            <button id="downloadAllBtn" class="btn btn-outline-sm">Tải tất cả</button>
+          </div>
+          <div id="reelGrid" class="reel-grid"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer id="statusFooter" class="footer hidden"></footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

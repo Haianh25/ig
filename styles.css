@@ -1,0 +1,172 @@
+#ig-snap-widget {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  user-select: none;
+}
+
+#ig-snap-widget.ig-snap-hidden {
+  display: none !important;
+}
+
+.ig-snap-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  background: rgba(20, 20, 24, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ig-snap-btn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.52);
+}
+
+.ig-snap-btn:active {
+  transform: translateY(0);
+}
+
+.ig-snap-btn-primary {
+  background: linear-gradient(135deg, rgba(253, 175, 69, 0.92), rgba(225, 48, 108, 0.92), rgba(131, 58, 180, 0.92));
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.ig-snap-btn-primary:hover {
+  background: linear-gradient(135deg, #fdaf45, #e1306c, #833ab4);
+}
+
+.ig-snap-btn-secondary {
+  padding: 0 13px;
+  font-size: 12px;
+  color: #f2f2f5;
+}
+
+.ig-snap-btn[disabled] {
+  opacity: 0.65;
+  cursor: wait;
+  transform: none;
+}
+
+.ig-snap-badge {
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.28);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.ig-snap-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+/* Inline Post Bar inside Feed / Modal <article> */
+.ig-snap-post-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 6px 0 8px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  user-select: none;
+}
+
+.ig-snap-inline-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(225, 48, 108, 0.35);
+  background: rgba(225, 48, 108, 0.14);
+  color: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+
+.ig-snap-inline-btn:hover {
+  background: rgba(225, 48, 108, 0.26);
+  border-color: rgba(225, 48, 108, 0.65);
+}
+
+.ig-snap-inline-btn:active {
+  transform: scale(0.97);
+}
+
+.ig-snap-inline-btn[disabled] {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.ig-snap-inline-btn-all {
+  border-color: rgba(131, 58, 180, 0.42);
+  background: rgba(131, 58, 180, 0.18);
+}
+
+.ig-snap-inline-btn-all:hover {
+  background: rgba(131, 58, 180, 0.32);
+  border-color: rgba(131, 58, 180, 0.72);
+}
+
+.ig-snap-inline-btn svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+#ig-snap-toast {
+  position: fixed;
+  right: 24px;
+  bottom: 76px;
+  z-index: 2147483647;
+  max-width: 320px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(18, 18, 22, 0.92);
+  backdrop-filter: blur(12px);
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+#ig-snap-toast.ig-snap-toast-show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#ig-snap-toast.ig-snap-toast-error {
+  border-color: rgba(255, 92, 92, 0.5);
+  background: rgba(45, 16, 20, 0.94);
+}
